@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather Demo 2</title>
+<meta name="description" content="GitHub Pages demo: weather dashboard">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0d1117; --bg2: #161b22; --bg3: #21262d;
+  --text: #c9d1d9; --text2: #8b949e; --heading: #f0f6fc;
+  --primary: #58a6ff; --primary-hover: #79c0ff;
+  --border: #30363d; --success: #3fb950; --warning: #d29922; --danger: #f85149;
+  --card-bg: #161b22; --shadow: 0 1px 3px rgba(0,0,0,.3);
+  --radius: 8px; --font: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+  --transition: .3s ease;
+}
+[data-theme="light"] {
+  --bg: #ffffff; --bg2: #f6f8fa; --bg3: #eaeef2;
+  --text: #24292f; --text2: #57606a; --heading: #1f2328;
+  --primary: #0969da; --primary-hover: #0550ae;
+  --border: #d0d7de; --card-bg: #ffffff;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font); background: var(--bg); color: var(--text);
+  line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column;
+  transition: background var(--transition), color var(--transition);
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 24px; background: var(--bg2); border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px);
+}
+.logo { font-size: 1.25rem; font-weight: 700; color: var(--heading); display: flex; align-items: center; gap: 8px; }
+.logo-icon { width: 28px; height: 28px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+#theme-toggle {
+  background: var(--bg3); border: 1px solid var(--border); color: var(--text);
+  width: 40px; height: 40px; border-radius: var(--radius); cursor: pointer;
+  font-size: 18px; display: flex; align-items: center; justify-content: center;
+}
+#theme-toggle:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+main { flex: 1; max-width: 960px; margin: 0 auto; padding: 40px 24px; width: 100%; }
+footer { text-align: center; padding: 24px; color: var(--text2); border-top: 1px solid var(--border); font-size: .875rem; }
+footer a { color: var(--primary); }
+.hero { text-align: center; padding: 60px 0 40px; }
+.hero h1 { font-size: 2.5rem; font-weight: 800; color: var(--heading); margin-bottom: 16px; }
+.hero p { font-size: 1.15rem; color: var(--text2); max-width: 640px; margin: 0 auto 24px; }
+.btn {
+  display: inline-block; background: var(--primary); color: #fff; padding: 10px 24px;
+  border-radius: var(--radius); font-weight: 600; border: none; cursor: pointer;
+  font-size: .95rem;
+}
+.btn:hover { background: var(--primary-hover); }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-outline:hover { background: var(--bg3); }
+.btn-sm { padding: 6px 14px; font-size: .8rem; }
+.btn-danger { background: var(--danger); }
+.btn-danger:hover { background: #d0353f; }
+.card {
+  background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 24px;
+}
+.card:hover { border-color: var(--primary); }
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.section-title { font-size: 1.5rem; font-weight: 700; color: var(--heading); margin: 40px 0 20px; }
+.tag {
+  display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: .8rem;
+  background: var(--bg3); color: var(--primary); border: 1px solid var(--border);
+}
+.badge {
+  display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: .75rem; font-weight: 600;
+}
+.badge-green { background: rgba(63,185,80,.15); color: var(--success); }
+.badge-yellow { background: rgba(210,153,34,.15); color: var(--warning); }
+.badge-red { background: rgba(248,81,73,.15); color: var(--danger); }
+.badge-blue { background: rgba(88,166,255,.15); color: var(--primary); }
+input, textarea, select {
+  padding: 10px 16px; border-radius: var(--radius); border: 1px solid var(--border);
+  background: var(--bg2); color: var(--text); font-size: .9rem; font-family: var(--font);
+  outline: none;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--primary); }
+</style>
+
+</head>
+<body>
+<nav>
+  <a href="/" class="logo"><span class="logo-icon">&#x25B6;</span>Weather</a>
+  <button id="theme-toggle" aria-label="Toggle theme">&#x2600;</button>
+</nav>
+<main>
+  <section class="hero">
+    <h1>Weather</h1>
+    <p>GitHub Pages demo: a weather dashboard with dark/light mode.</p>
+  </section>
+  
+<div style="display:flex;gap:24px;flex-wrap:wrap;margin-bottom:32px">
+  <div class="card" style="flex:1;min-width:200px;text-align:center;padding:32px">
+    <div style="font-size:3rem;margin-bottom:8px">&#x2600;&#xFE0F;</div>
+    <h2 style="color:var(--heading);font-size:2.5rem">72&deg;F</h2>
+    <p style="color:var(--text2);font-size:1rem">Sunny &mdash; San Francisco, CA</p>
+    <div style="display:flex;justify-content:center;gap:24px;margin-top:16px;font-size:.85rem;color:var(--text2)">
+      <span>&#x1F4A7; Humidity: 45%</span>
+      <span>&#x1F4A8; Wind: 12 mph</span>
+    </div>
+  </div>
+  <div style="flex:2;min-width:300px">
+    <div class="card" style="padding:16px">
+      <h3 style="color:var(--heading);font-size:.95rem;margin-bottom:12px">5-Day Forecast</h3>
+      <div style="display:flex;gap:8px;justify-content:space-between">
+        <div style="text-align:center;flex:1"><p style="font-size:.8rem;color:var(--text2);margin-bottom:4px">Mon</p><div style="font-size:1.5rem">&#x2600;&#xFE0F;</div><p style="font-size:.85rem;color:var(--heading);font-weight:600">74&deg;</p></div>
+        <div style="text-align:center;flex:1"><p style="font-size:.8rem;color:var(--text2);margin-bottom:4px">Tue</p><div style="font-size:1.5rem">&#x26C5;</div><p style="font-size:.85rem;color:var(--heading);font-weight:600">68&deg;</p></div>
+        <div style="text-align:center;flex:1"><p style="font-size:.8rem;color:var(--text2);margin-bottom:4px">Wed</p><div style="font-size:1.5rem">&#x1F327;&#xFE0F;</div><p style="font-size:.85rem;color:var(--heading);font-weight:600">62&deg;</p></div>
+        <div style="text-align:center;flex:1"><p style="font-size:.8rem;color:var(--text2);margin-bottom:4px">Thu</p><div style="font-size:1.5rem">&#x2601;&#xFE0F;</div><p style="font-size:.85rem;color:var(--heading);font-weight:600">65&deg;</p></div>
+        <div style="text-align:center;flex:1"><p style="font-size:.8rem;color:var(--text2);margin-bottom:4px">Fri</p><div style="font-size:1.5rem">&#x2600;&#xFE0F;</div><p style="font-size:.85rem;color:var(--heading);font-weight:600">70&deg;</p></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px;padding:16px;display:flex;gap:24px;font-size:.85rem;color:var(--text2);flex-wrap:wrap">
+      <span>&#x1F315; Sunrise: 6:42 AM</span>
+      <span>&#x1F31C; Sunset: 7:58 PM</span>
+      <span>&#x1F319; Moon: Waxing Gibbous</span>
+    </div>
+  </div>
+</div>
+<section class="grid" style="grid-template-columns:repeat(4,1fr)">
+  <div class="card" style="text-align:center;padding:16px"><div style="font-size:1.5rem;margin-bottom:4px">&#x1F3D9;&#xFE0F;</div><p style="font-size:.8rem;color:var(--heading);font-weight:600">UV Index</p><p style="font-size:.8rem;color:var(--text2)">5 / 11</p></div>
+  <div class="card" style="text-align:center;padding:16px"><div style="font-size:1.5rem;margin-bottom:4px">&#x1F4A8;</div><p style="font-size:.8rem;color:var(--heading);font-weight:600">Air Quality</p><p style="font-size:.8rem;color:var(--text2)">42 &middot; Good</p></div>
+  <div class="card" style="text-align:center;padding:16px"><div style="font-size:1.5rem;margin-bottom:4px">&#x1F343;</div><p style="font-size:.8rem;color:var(--heading);font-weight:600">Pressure</p><p style="font-size:.8rem;color:var(--text2)">30.12 inHg</p></div>
+  <div class="card" style="text-align:center;padding:16px"><div style="font-size:1.5rem;margin-bottom:4px">&#x1F441;&#xFE0F;</div><p style="font-size:.8rem;color:var(--heading);font-weight:600">Visibility</p><p style="font-size:.8rem;color:var(--text2)">10 mi</p></div>
+</section>
+
+</main>
+<footer>
+  <p>Powered by <a href="https://pages.github.com">GitHub Pages</a> &mdash; <a href="https://github.com/CowxLabs/weather">Source</a></p>
+</footer>
+<script>
+const toggle = document.getElementById('theme-toggle');
+const html = document.documentElement;
+const stored = localStorage.getItem('theme');
+if (stored) html.setAttribute('data-theme', stored);
+else html.setAttribute('data-theme', 'dark');
+toggle.textContent = html.getAttribute('data-theme') === 'dark' ? '\u2600' : '\uD83C\uDF19';
+toggle.addEventListener('click', () => {
+  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+  toggle.textContent = next === 'dark' ? '\u2600' : '\uD83C\uDF19';
+});
+
+</script>
+</body>
+</html>
